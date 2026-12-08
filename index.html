@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Machine hour-rate &amp; shop-overhead costing calculator · Open MSME</title>
+  <meta name="description" content="Work out a defensible machine-hour rate per machine and a blended shop rate from depreciation, interest, power, labour, floor rent, consumables and real utilisation — with break-even utilisation. Free for job shops in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Machine hour-rate &amp; shop-overhead costing calculator · Open MSME">
+  <meta property="og:description" content="Stop guessing the hourly rate. Build it from your real costs and utilisation, see every rupee or peso in it, and know your break-even utilisation.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">machine hour rate</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Manufacturing · India &amp; Philippines</div>
+        <h1>Machine hour-rate &amp; shop-overhead costing</h1>
+        <p class="lede">Replace the guessed "₹300 an hour" with a rate built from your real depreciation, interest, power, labour, floor rent, consumables and utilisation — per machine and blended for the shop — and see the utilisation you need to break even.</p>
+        <div class="who">
+          <span class="pill">Job shops &amp; machine shops</span>
+          <span class="pill">Rate per machine + blended</span>
+          <span class="pill">Runs in your browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card">
+          <h2>Shop</h2>
+
+          <div class="field">
+            <label>Currency</label>
+            <div class="seg" role="group" aria-label="Currency">
+              <button type="button" data-cur="INR" aria-pressed="true">₹ INR</button>
+              <button type="button" data-cur="PHP" aria-pressed="false">₱ PHP</button>
+            </div>
+          </div>
+
+          <div class="row3">
+            <div class="field">
+              <label for="s-daysPerYear">Working days <span class="hint">per year</span></label>
+              <div class="inp"><input type="text" inputmode="decimal" id="s-daysPerYear" data-shop="daysPerYear"></div>
+            </div>
+            <div class="field">
+              <label for="s-shiftsPerDay">Shifts <span class="hint">per day</span></label>
+              <div class="inp"><input type="text" inputmode="decimal" id="s-shiftsPerDay" data-shop="shiftsPerDay"></div>
+            </div>
+            <div class="field">
+              <label for="s-hoursPerShift">Hours <span class="hint">per shift</span></label>
+              <div class="inp"><input type="text" inputmode="decimal" id="s-hoursPerShift" data-shop="hoursPerShift"></div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="s-rentMonthly">Shop rent <span class="hint">per month</span></label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" inputmode="decimal" id="s-rentMonthly" data-shop="rentMonthly"></div>
+            </div>
+            <div class="field">
+              <label for="s-indirectMonthly">Indirect labour <span class="hint">per month</span></label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" inputmode="decimal" id="s-indirectMonthly" data-shop="indirectMonthly"></div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="s-overheadMonthly">Other shop overheads <span class="hint">per month</span></label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" inputmode="decimal" id="s-overheadMonthly" data-shop="overheadMonthly"></div>
+            </div>
+            <div class="field">
+              <label for="s-interestPct">Interest on capital <span class="hint">% a year</span></label>
+              <div class="inp has-suf"><input type="text" inputmode="decimal" id="s-interestPct" data-shop="interestPct"><span class="suf">%</span></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="s-quotedRate">Rate you quote today <span class="hint">per hour, optional — for the gap and break-even</span></label>
+            <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" inputmode="decimal" id="s-quotedRate" data-shop="quotedRate"></div>
+          </div>
+          <p class="fine">Indirect labour = supervisor, helpers, QC, store, office staff. Other overheads = shop lighting, admin, phone, security, common insurance. Put the full monthly cost to you, including employer contributions (EPF/ESI in India; SSS, PhilHealth, Pag-IBIG in the Philippines) and bonus spread monthly.</p>
+        </section>
+
+        <section class="card sticky" aria-live="polite">
+          <h2>Result</h2>
+          <div id="errors" class="note" hidden></div>
+          <div class="result-primary">
+            <div class="k">Blended shop rate per productive hour</div>
+            <div class="v" id="shop-rate">—</div>
+            <div class="sub" id="shop-sub">—</div>
+          </div>
+          <table class="breakdown">
+            <tbody id="summary"></tbody>
+          </table>
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+            <button class="btn ghost" id="example" type="button">Load example</button>
+            <button class="btn ghost" id="reset" type="button">Clear all</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="machines-head">
+        <h2>Machines</h2>
+        <button class="btn primary" id="add" type="button">+ Add machine</button>
+      </section>
+      <div id="machines" class="mgrid"></div>
+
+      <section class="card buildup">
+        <h2>Hour-rate build-up</h2>
+        <p class="fine">Per productive hour. Each machine's rate is the sum of the lines above it, so the column adds up exactly. The shop column is the hour-weighted blend of all machines.</p>
+        <div class="tablewrap">
+          <table class="breakdown" id="buildup"></table>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>A machine-hour rate is the cost of keeping a machine available for a year, divided by the hours it actually does paid work. It is the standard way cost accountants recover the cost of machine-heavy work, and it is the "machine rate per hour" a job-shop quote is built on.</p>
+        <ol>
+          <li><strong>Available hours</strong> = working days × shifts × hours per shift. <strong>Productive hours</strong> = available hours × utilisation %. Utilisation is the share of the shift the spindle is cutting saleable parts — not counting setup you don't bill, waiting for material, breakdowns and idle time.</li>
+          <li><strong>Depreciation</strong> = (capital cost − salvage value) ÷ useful life, straight line.</li>
+          <li><strong>Interest on capital</strong> = interest rate × average investment, where average investment = (capital cost + salvage) ÷ 2. Use your loan rate, or what the money would earn elsewhere if you bought the machine outright.</li>
+          <li><strong>Maintenance, AMC &amp; insurance</strong> — your yearly spend on the machine.</li>
+          <li><strong>Floor rent</strong> is shared between machines in proportion to the floor area each one occupies (aisles and stores ride along in the same ratio).</li>
+          <li><strong>Indirect labour</strong> and <strong>other shop overheads</strong> are shared in proportion to each machine's productive hours.</li>
+          <li><strong>Power</strong> per hour = rated kW × average load % × tariff per kWh. <strong>Consumables &amp; tooling</strong> is entered per hour.</li>
+          <li><strong>Assigned operator labour</strong> = monthly cost × 12. It is shown separately so you can see the rate with and without the operator.</li>
+        </ol>
+        <p>Each yearly cost is divided by that machine's productive hours, and the per-hour lines are added up to give the rate. The <strong>blended shop rate</strong> is the total yearly cost of all machines divided by total productive hours.</p>
+        <p><strong>Break-even utilisation</strong>: power and consumables are spent only while the machine runs, everything else is spent anyway. At the rate you quote today, each hour sold contributes (rate − running cost per hour) towards the fixed cost; break-even hours = fixed yearly cost ÷ that contribution, shown as a share of available hours. Above 100% means that rate can never recover the machine's cost.</p>
+        <p>Feed the machine's rate into the <a href="https://sreenivas-sadhu-prabhakara.github.io/machining-quote-calculator/">Open MSME machining quote calculator</a>. If you use the all-in rate (with operator), do not add the operator again in the quote; if overheads are already in this rate, keep the quote's overhead % for what is left out (e.g. design, inspection, freight).</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; rounding</summary>
+          <p>Every figure is your own input. There is no statutory machine-hour rate; this follows the conventional machine-hour-rate method of cost accounting. Tax depreciation rates (used for income-tax returns in India and the Philippines) are not used here — costing uses the machine's real working life.</p>
+          <p>Money is held as whole paise / centavos and all arithmetic is integer, so there are no floating-point drift errors. Yearly shares are rounded to the paisa, then each per-hour line is rounded to the paisa; the rate is the sum of the rounded lines.</p>
+          <p>Utilisation can be set from 0% up to 100% of available hours. A machine's own available hours are the same shop calendar for every machine.</p>
+          <p>Switching ₹ / ₱ only changes the symbol and formatting; nothing is converted.</p>
+          <p>Your inputs are saved in this browser only (localStorage). Nothing is sent anywhere.</p>
+        </details>
+
+        <div class="note">An estimate to support pricing decisions — check the inputs against your books before you quote on it.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/machine-hour-rate-shop-overhead-costing">Source</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <template id="machine-tpl">
+    <section class="card machine">
+      <div class="mhead">
+        <label class="sr" data-for="name">Machine name</label>
+        <input type="text" class="mname" data-m="name" maxlength="60">
+        <button class="btn ghost rm" type="button">Remove</button>
+      </div>
+      <div class="row2">
+        <div class="field"><label data-for="cost">Capital cost</label><div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" inputmode="decimal" data-m="cost"></div></div>
+        <div class="field"><label data-for="salvage">Salvage value <span class="hint">at end of life</span></label><div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" inputmode="decimal" data-m="salvage"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label data-for="lifeYears">Useful life</label><div class="inp has-suf"><input type="text" inputmode="decimal" data-m="lifeYears"><span class="suf">yrs</span></div></div>
+        <div class="field"><label data-for="maintenanceAnnual">Maintenance, AMC &amp; insurance <span class="hint">per year</span></label><div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" inputmode="decimal" data-m="maintenanceAnnual"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label data-for="kw">Rated power</label><div class="inp has-suf"><input type="text" inputmode="decimal" data-m="kw"><span class="suf">kW</span></div></div>
+        <div class="field"><label data-for="loadPct">Average load</label><div class="inp has-suf"><input type="text" inputmode="decimal" data-m="loadPct"><span class="suf">%</span></div></div>
+        <div class="field"><label data-for="tariff">Tariff <span class="hint">per kWh</span></label><div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" inputmode="decimal" data-m="tariff"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label data-for="operatorMonthly">Assigned operator <span class="hint">cost per month</span></label><div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" inputmode="decimal" data-m="operatorMonthly"></div></div>
+        <div class="field"><label data-for="consumablesPerHour">Consumables &amp; tooling <span class="hint">per hour</span></label><div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" inputmode="decimal" data-m="consumablesPerHour"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label data-for="areaSqm">Floor area <span class="hint">m² or sq ft — same unit for all</span></label><div class="inp"><input type="text" inputmode="decimal" data-m="areaSqm"></div></div>
+        <div class="field"><label data-for="utilPct">Utilisation <span class="hint">productive % of shift</span></label><div class="inp has-suf"><input type="text" inputmode="decimal" data-m="utilPct"><span class="suf">%</span></div></div>
+      </div>
+      <div class="mres"></div>
+    </section>
+  </template>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/costing.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

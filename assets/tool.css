@@ -1,0 +1,25 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+@media (max-width:520px){ .row3 { grid-template-columns:1fr 1fr; } }
+.fine { font-size:.8rem; color:var(--ink-3); margin:4px 0 0; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+.machines-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 14px; }
+.machines-head h2 { margin:0; font-size:1.25rem; }
+.mgrid { display:grid; grid-template-columns:1fr; gap:18px; }
+@media (min-width:860px){ .mgrid { grid-template-columns:1fr 1fr; } }
+.mgrid > * { min-width:0; }
+.mhead { display:flex; gap:10px; align-items:center; margin-bottom:14px; }
+.mhead .mname { flex:1; font-weight:700; }
+.mhead .rm { padding:8px 12px; font-size:.82rem; }
+.mres { border-top:1px solid var(--line); padding-top:12px; margin-top:4px; }
+.mrate { font-size:1.35rem; font-weight:800; color:var(--tool-text); font-variant-numeric:tabular-nums; }
+
+.buildup { margin-top:22px; }
+.tablewrap { overflow-x:auto; margin-top:10px; }
+.buildup .breakdown th { font-size:.8rem; color:var(--ink-2); white-space:nowrap; }
+.buildup .breakdown td.num { white-space:nowrap; }
+.breakdown tr.bad td { color:var(--bad); font-weight:600; }
+#errors ul { margin:6px 0 0; padding-left:18px; }
+
+@media print { .machines-head .btn, .rm { display:none; } .mgrid { grid-template-columns:1fr 1fr; } }

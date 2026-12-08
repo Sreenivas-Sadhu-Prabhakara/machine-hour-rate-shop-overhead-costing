@@ -1,0 +1,6 @@
+{
+  "name": "machine-hour-rate-shop-overhead-costing",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}
